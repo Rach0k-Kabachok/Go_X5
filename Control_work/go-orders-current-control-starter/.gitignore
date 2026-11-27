@@ -1,0 +1,11 @@
+/bin/
+/order-service
+*.exe
+*.test
+
+coverage.out
+coverage.html
+
+.env
+.idea/
+.vscode/
