@@ -1,0 +1,20 @@
+syntax = "proto3";
+package shop.v1;
+option go_package = "example.com/order-service/proto;shopv1";
+message Empty {}
+message Product { int64 id = 1; string name = 2; int64 price = 3; }
+message ProductID { int64 id = 1; }
+message Products { repeated Product items = 1; }
+service Catalog {
+  rpc List(Empty) returns (Products);
+  rpc Get(ProductID) returns (Product);
+}
+message User { string id = 1; }
+message CartItem { int64 product_id = 1; int32 quantity = 2; }
+message PutItemRequest { string user_id = 1; CartItem item = 2; }
+message CartItems { repeated CartItem items = 1; }
+service Cart {
+  rpc Get(User) returns (CartItems);
+  rpc PutItem(PutItemRequest) returns (Empty);
+  rpc Clear(User) returns (Empty);
+}
